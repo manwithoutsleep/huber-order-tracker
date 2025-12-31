@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh issue view:*)",
+      "WebFetch(domain:angular.dev)",
+      "Bash(dotnet new:*)"
+    ]
+  }
+}
