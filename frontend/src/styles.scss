@@ -1,0 +1,76 @@
+/* Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem;
+  color: #333;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Status Badge Colors */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+
+  &.order-placed {
+    background-color: #e91e63;
+  }
+
+  &.processing {
+    background-color: #ff9800;
+  }
+
+  &.shipped {
+    background-color: #2196f3;
+  }
+
+  &.out-for-delivery {
+    background-color: #ffeb3b;
+    color: #333;
+  }
+
+  &.delivered {
+    background-color: #4caf50;
+  }
+
+  &.cancelled {
+    background-color: #9e9e9e;
+  }
+}
+
+/* Loading Spinner */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Error Message */
+.error {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  color: #c33;
+  margin: 1rem 0;
+}

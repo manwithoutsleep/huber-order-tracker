@@ -3,7 +3,21 @@
     "allow": [
       "Bash(gh issue view:*)",
       "WebFetch(domain:angular.dev)",
-      "Bash(dotnet new:*)"
+      "Bash(dotnet new:*)",
+      "Bash(dotnet add:*)",
+      "Bash(dotnet tool install:*)",
+      "Bash(dotnet test:*)",
+      "Bash(ng new:*)",
+      "Bash(ng add:*)",
+      "Bash(npm install:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run format:check:*)",
+      "Bash(npm run format:*)",
+      "Bash(npx vitest run)",
+      "Bash(npx ng generate:*)",
+      "Bash(npx prettier --write \"src/**/*.{ts,html,scss}\")",
+      "Bash(dotnet csharpier:*)"
     ]
   }
 }

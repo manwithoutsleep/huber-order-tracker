@@ -1,0 +1,38 @@
+<div class="order-summary">
+  <h2>Order Summary</h2>
+
+  @if (loading) {
+    <div class="loading">Loading order details...</div>
+  }
+
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (order && !loading) {
+    <div class="order-details">
+      <div class="order-field">
+        <strong>Order Number:</strong>
+        <span class="order-id">{{ order.orderId }}</span>
+      </div>
+      <div class="order-field">
+        <strong>Customer Name:</strong>
+        <span class="customer-name">{{ order.customerName }}</span>
+      </div>
+      <div class="order-field">
+        <strong>Total Amount:</strong>
+        <span class="total-amount">${{ order.totalAmount.toFixed(2) }}</span>
+      </div>
+      <div class="order-field">
+        <strong>Status:</strong>
+        <span class="status-badge" [class]="getStatusClass(order.currentStatus)">
+          {{ order.currentStatus }}
+        </span>
+      </div>
+      <div class="order-field">
+        <strong>Order Date:</strong>
+        <span class="order-date">{{ order.orderDate | date: 'medium' }}</span>
+      </div>
+    </div>
+  }
+</div>

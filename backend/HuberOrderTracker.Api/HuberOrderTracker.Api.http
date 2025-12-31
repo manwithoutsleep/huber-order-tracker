@@ -1,0 +1,6 @@
+@HuberOrderTracker.Api_HostAddress = http://localhost:5082
+
+GET {{HuberOrderTracker.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

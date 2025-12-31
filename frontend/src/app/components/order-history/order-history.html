@@ -1,0 +1,23 @@
+<div class="order-history">
+  <h2>Order History</h2>
+
+  @if (loading) {
+    <div class="loading">Loading order history...</div>
+  }
+
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (history.length > 0 && !loading) {
+    <div class="history-timeline">
+      @for (item of history; track item.timestamp) {
+        <div class="history-item">
+          <div class="history-status">{{ item.status }}</div>
+          <div class="history-timestamp">{{ item.timestamp | date: 'medium' }}</div>
+          <div class="history-notes">{{ item.notes }}</div>
+        </div>
+      }
+    </div>
+  }
+</div>

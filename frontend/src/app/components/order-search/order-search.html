@@ -1,0 +1,27 @@
+<div class="order-search-container">
+  <h1>Order Status Tracker</h1>
+
+  <form (submit)="searchOrder(); $event.preventDefault()">
+    <div class="search-form">
+      <input
+        type="text"
+        [(ngModel)]="orderNumber"
+        name="orderNumber"
+        placeholder="Enter order number (e.g., ORD-001)"
+        class="order-input"
+      />
+      <button type="submit" class="search-button">View Order</button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+  </form>
+
+  @if (searchedOrderId) {
+    <div class="order-results">
+      <app-order-summary [orderId]="searchedOrderId"></app-order-summary>
+      <app-order-history [orderId]="searchedOrderId"></app-order-history>
+    </div>
+  }
+</div>
