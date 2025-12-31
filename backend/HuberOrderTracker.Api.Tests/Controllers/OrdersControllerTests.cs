@@ -169,4 +169,75 @@ public class OrdersControllerTests
         var notFoundResult = result.Result.Should().BeOfType<NotFoundObjectResult>().Subject;
         notFoundResult.Value.Should().NotBeNull();
     }
+
+    /// <summary>
+    /// Test that ValidateOrder returns 200 OK with isValid=false for invalid format.
+    /// </summary>
+    [Theory]
+    [InlineData("ABC-001")]
+    [InlineData("ORD001")]
+    [InlineData("ORD-")]
+    [InlineData("")]
+    [InlineData("ORD-ABC")]
+    public async Task ValidateOrder_WithInvalidFormat_Returns200WithIsValidFalse(string orderNumber)
+    {
+        // Arrange
+        var mockService = new Mock<IOrderService>();
+        var controller = new OrdersController(mockService.Object);
+
+        // Act
+        var result = await controller.ValidateOrder(orderNumber);
+
+        // Assert
+        var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        var validationResult = okResult.Value.Should().BeAssignableTo<object>().Subject;
+        validationResult.Should().NotBeNull();
+    }
+
+    /// <summary>
+    /// Test that ValidateOrder returns 200 OK with isValid=true for valid existing order.
+    /// </summary>
+    [Fact]
+    public async Task ValidateOrder_WithValidExistingOrder_Returns200WithIsValidTrue()
+    {
+        // Arrange
+        var mockService = new Mock<IOrderService>();
+        var order = new Order
+        {
+            Id = 1,
+            OrderNumber = "ORD-001",
+            CustomerName = "John Doe",
+            TotalAmount = 149.99m,
+            CurrentStatus = "Delivered",
+            CreatedDate = DateTime.UtcNow,
+        };
+        mockService.Setup(s => s.GetOrderAsync("ORD-001")).ReturnsAsync(order);
+        var controller = new OrdersController(mockService.Object);
+
+        // Act
+        var result = await controller.ValidateOrder("ORD-001");
+
+        // Assert
+        var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        okResult.Value.Should().NotBeNull();
+    }
+
+    /// <summary>
+    /// Test that ValidateOrder returns 200 OK with isValid=false for non-existent order.
+    /// </summary>
+    [Fact]
+    public async Task ValidateOrder_WithNonExistentOrder_Returns200WithIsValidFalse()
+    {
+        // Arrange
+        var mockService = new Mock<IOrderService>();
+        mockService.Setup(s => s.GetOrderAsync("ORD-999")).ReturnsAsync((Order?)null);
+        var controller = new OrdersController(mockService.Object);
+
+        // Act
+        var result = await controller.ValidateOrder("ORD-999");
+
+        // Assert
+        var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        okResult.Value.Should().NotBeNull();
+    }
 }

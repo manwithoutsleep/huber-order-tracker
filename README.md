@@ -11,6 +11,8 @@ Order Status Tracker - A full-stack application with Angular frontend and .NET W
 12/31/2025 8:00 AM Review and enhance plan
 12/31/2025 9:00 AM Install latest versions of .NET & Angular
 12/31/2025 9:05 AM Begin implementation
+12/31/2025 10:30 AM Implementation complete, begin testing
+12/31/2025 11:45 AM Testing complete
 
 ---
 
@@ -63,10 +65,10 @@ Expected output: **16 tests passing**
 dotnet build
 
 # Check formatting
-dotnet csharpier . --check
+dotnet csharpier check .
 
 # Auto-format code
-dotnet csharpier .
+dotnet csharpier format .
 ```
 
 ---

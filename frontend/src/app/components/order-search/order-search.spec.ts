@@ -2,15 +2,35 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OrderSearchComponent } from './order-search';
 import { provideHttpClient } from '@angular/common/http';
 import { By } from '@angular/platform-browser';
+import { OrderService } from '../../services/order.service';
+import { of } from 'rxjs';
+import { vi } from 'vitest';
 
 describe('OrderSearchComponent', () => {
   let component: OrderSearchComponent;
   let fixture: ComponentFixture<OrderSearchComponent>;
+  let validateOrderSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    validateOrderSpy = vi.fn();
+    const mockOrder = {
+      orderId: 'ORD-001',
+      customerName: 'John Doe',
+      totalAmount: 149.99,
+      currentStatus: 'Delivered',
+      orderDate: '2025-12-28T10:30:00Z',
+    };
+    const getOrderSpy = vi.fn().mockReturnValue(of(mockOrder));
+    const getOrderHistorySpy = vi.fn().mockReturnValue(of([]));
+    const mockOrderService = {
+      validateOrder: validateOrderSpy,
+      getOrder: getOrderSpy,
+      getOrderHistory: getOrderHistorySpy,
+    };
+
     await TestBed.configureTestingModule({
       imports: [OrderSearchComponent],
-      providers: [provideHttpClient()],
+      providers: [provideHttpClient(), { provide: OrderService, useValue: mockOrderService }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OrderSearchComponent);
@@ -59,10 +79,13 @@ describe('OrderSearchComponent', () => {
   });
 
   it('should pass orderId to child components on valid submit', () => {
+    validateOrderSpy.mockReturnValue(of({ isValid: true }));
+
     component.orderNumber = 'ORD-001';
     component.searchOrder();
     fixture.detectChanges();
 
+    expect(validateOrderSpy).toHaveBeenCalledWith('ORD-001');
     expect(component.searchedOrderId).toBe('ORD-001');
     expect(component.errorMessage).toBe('');
 
@@ -74,6 +97,8 @@ describe('OrderSearchComponent', () => {
   });
 
   it('should clear previous results on new search', () => {
+    validateOrderSpy.mockReturnValue(of({ isValid: true }));
+
     // First search - verify it sets the searchedOrderId
     component.searchedOrderId = 'ORD-001';
     component.errorMessage = '';
@@ -99,5 +124,43 @@ describe('OrderSearchComponent', () => {
     expect(component.searchedOrderId).toBe('');
     expect(component.errorMessage).toBeTruthy();
     expect(component.errorMessage).toContain('ORD-');
+  });
+
+  it('should show ORDER_NOT_FOUND error message when order does not exist', () => {
+    validateOrderSpy.mockReturnValue(
+      of({
+        isValid: false,
+        errorMessage: 'We currently have no order with order number "ORD-999".',
+      }),
+    );
+
+    component.orderNumber = 'ORD-999';
+    component.searchOrder();
+    fixture.detectChanges();
+
+    expect(validateOrderSpy).toHaveBeenCalledWith('ORD-999');
+    expect(component.searchedOrderId).toBe('');
+    expect(component.errorMessage).toBe('We currently have no order with order number "ORD-999".');
+
+    const errorElement = fixture.debugElement.query(By.css('.error-message'));
+    expect(errorElement).toBeTruthy();
+    expect(errorElement.nativeElement.textContent).toContain('ORD-999');
+  });
+
+  it('should show generic error message for non-404 errors', () => {
+    validateOrderSpy.mockReturnValue(
+      of({
+        isValid: false,
+        errorMessage: 'An unexpected error occurred. Please try again later.',
+      }),
+    );
+
+    component.orderNumber = 'ORD-001';
+    component.searchOrder();
+    fixture.detectChanges();
+
+    expect(validateOrderSpy).toHaveBeenCalledWith('ORD-001');
+    expect(component.searchedOrderId).toBe('');
+    expect(component.errorMessage).toBe('An unexpected error occurred. Please try again later.');
   });
 });

@@ -17,7 +17,10 @@
       "Bash(npx vitest run)",
       "Bash(npx ng generate:*)",
       "Bash(npx prettier --write \"src/**/*.{ts,html,scss}\")",
-      "Bash(dotnet csharpier:*)"
+      "Bash(dotnet csharpier:*)",
+      "Bash(npx vitest:*)",
+      "Bash(git add:*)",
+      "Bash(git rm:*)"
     ]
   }
 }

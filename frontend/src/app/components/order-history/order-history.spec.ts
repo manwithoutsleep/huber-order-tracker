@@ -16,17 +16,17 @@ describe('OrderHistoryComponent', () => {
   const mockHistory: OrderStatusHistory[] = [
     {
       status: 'Order Placed',
-      timestamp: '2025-12-28T10:30:00Z',
+      statusDate: '2025-12-28T10:30:00Z',
       notes: 'Order received and confirmed',
     },
     {
       status: 'Processing',
-      timestamp: '2025-12-28T14:00:00Z',
+      statusDate: '2025-12-28T14:00:00Z',
       notes: 'Order is being prepared',
     },
     {
       status: 'Shipped',
-      timestamp: '2025-12-29T09:15:00Z',
+      statusDate: '2025-12-29T09:15:00Z',
       notes: 'Package handed to carrier',
     },
   ];

@@ -1,4 +1,11 @@
-import { Component, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  inject,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderService } from '../../services/order.service';
 import { Order } from '../../models/order.models';
@@ -13,6 +20,7 @@ export class OrderSummaryComponent implements OnChanges {
   @Input() orderId = '';
 
   private readonly orderService = inject(OrderService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   order: Order | null = null;
   loading = false;
@@ -45,10 +53,12 @@ export class OrderSummaryComponent implements OnChanges {
       next: (order) => {
         this.order = order;
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'Failed to load order. Please try again.';
         this.loading = false;
+        this.cdr.detectChanges();
       },
     });
   }

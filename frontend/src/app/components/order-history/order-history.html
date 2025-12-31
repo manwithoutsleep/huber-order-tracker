@@ -11,10 +11,10 @@
 
   @if (history.length > 0 && !loading) {
     <div class="history-timeline">
-      @for (item of history; track item.timestamp) {
+      @for (item of history; track item.statusDate) {
         <div class="history-item">
           <div class="history-status">{{ item.status }}</div>
-          <div class="history-timestamp">{{ item.timestamp | date: 'medium' }}</div>
+          <div class="history-timestamp">{{ item.statusDate | date: 'medium' }}</div>
           <div class="history-notes">{{ item.notes }}</div>
         </div>
       }

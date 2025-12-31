@@ -65,6 +65,42 @@ public class OrdersController : ControllerBase
     }
 
     /// <summary>
+    /// Validates if an order exists without returning a 404 error.
+    /// </summary>
+    /// <param name="orderId">The order number (e.g., "ORD-001").</param>
+    /// <returns>A validation result indicating if the order exists.</returns>
+    [HttpGet("{orderId}/validate")]
+    public async Task<ActionResult<object>> ValidateOrder(string orderId)
+    {
+        // Validate order ID format (must be ORD-XXX where XXX is one or more digits)
+        if (!Regex.IsMatch(orderId, @"^ORD-\d+$"))
+        {
+            return Ok(
+                new
+                {
+                    isValid = false,
+                    errorMessage = "The input is not a valid order number. Please enter an order number in the format \"ORD-000\".",
+                }
+            );
+        }
+
+        var order = await orderService.GetOrderAsync(orderId);
+
+        if (order == null)
+        {
+            return Ok(
+                new
+                {
+                    isValid = false,
+                    errorMessage = $"We currently have no order with order number \"{orderId}\".",
+                }
+            );
+        }
+
+        return Ok(new { isValid = true });
+    }
+
+    /// <summary>
     /// Retrieves the status history for an order.
     /// </summary>
     /// <param name="orderId">The order number (e.g., "ORD-001").</param>

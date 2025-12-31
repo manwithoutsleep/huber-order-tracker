@@ -81,7 +81,7 @@ describe('OrderService', () => {
       const mockHistory: OrderStatusHistory[] = [
         {
           status: 'Order Placed',
-          timestamp: '2025-12-28T10:30:00Z',
+          statusDate: '2025-12-28T10:30:00Z',
           notes: 'Order received and confirmed',
         },
       ];
@@ -98,12 +98,12 @@ describe('OrderService', () => {
       const mockHistory: OrderStatusHistory[] = [
         {
           status: 'Order Placed',
-          timestamp: '2025-12-28T10:30:00Z',
+          statusDate: '2025-12-28T10:30:00Z',
           notes: 'Order received and confirmed',
         },
         {
           status: 'Shipped',
-          timestamp: '2025-12-29T09:15:00Z',
+          statusDate: '2025-12-29T09:15:00Z',
           notes: 'Package handed to carrier',
         },
       ];

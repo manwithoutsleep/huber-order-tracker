@@ -4,6 +4,11 @@ import { Observable } from 'rxjs';
 import { Order, OrderStatusHistory } from '../models/order.models';
 import { environment } from '../../environments/environment';
 
+export interface OrderValidationResult {
+  isValid: boolean;
+  errorMessage?: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -17,5 +22,9 @@ export class OrderService {
 
   getOrderHistory(orderId: string): Observable<OrderStatusHistory[]> {
     return this.http.get<OrderStatusHistory[]>(`${this.apiBaseUrl}/orders/${orderId}/history`);
+  }
+
+  validateOrder(orderId: string): Observable<OrderValidationResult> {
+    return this.http.get<OrderValidationResult>(`${this.apiBaseUrl}/orders/${orderId}/validate`);
   }
 }

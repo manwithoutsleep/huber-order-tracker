@@ -8,6 +8,6 @@ export interface Order {
 
 export interface OrderStatusHistory {
   status: string;
-  timestamp: string;
+  statusDate: string;
   notes: string;
 }
